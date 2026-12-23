@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
  * Hook for the character introduction animation
  * Cycles through different job titles with typing/deleting effect
  */
-export const useCharacterAnimation = (startDelay = 0) => {
+export const useCharacterAnimation = (startDelay = 0, skipped = false) => {
   const titles = [
     'Student',
     'Artist',
@@ -25,6 +25,8 @@ export const useCharacterAnimation = (startDelay = 0) => {
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
+    if (skipped) return;
+
     if (!started) {
       const startTimer = setTimeout(() => {
         setStarted(true);
@@ -116,11 +118,11 @@ export const useCharacterAnimation = (startDelay = 0) => {
         return () => clearTimeout(timer);
       }
     }
-  }, [currentTitle, titleIndex, isTyping, isComplete, started, startDelay, titles]);
+  }, [currentTitle, titleIndex, isTyping, isComplete, started, startDelay, titles, skipped]);
 
   return {
     title: currentTitle,
     isTyping,
-    isComplete,
+    isComplete: skipped || isComplete,
   };
 };

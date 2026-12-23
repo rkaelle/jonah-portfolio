@@ -50,20 +50,12 @@ const ContactSection = ({ startDelay = 0 }) => {
             >
               LinkedIn
             </a>
-            <div className="contact-info">
-              <a
-                href="mailto:jonaheinisman@gmail.com"
-                className="contact-email"
-              >
-                jonaheinisman@gmail.com
-              </a>
-              <a
-                href="tel:612-200-7824"
-                className="contact-phone"
-              >
-                612-200-7824
-              </a>
-            </div>
+            <a
+              href="mailto:jonaheinisman@gmail.com"
+              className="contact-email"
+            >
+              jonaheinisman@gmail.com
+            </a>
           </div>
         )}
       </div>

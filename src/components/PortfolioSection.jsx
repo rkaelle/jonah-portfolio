@@ -9,12 +9,13 @@ const PortfolioSection = ({
   categories = [],
   items = [],
   carousels = [],
+  instant = false,
   delay = 0
 }) => {
-  const [titleText, setTitleText] = useState('');
-  const [showSubtitle, setShowSubtitle] = useState(false);
-  const [showCategories, setShowCategories] = useState(false);
-  const [showItems, setShowItems] = useState(false);
+  const [titleText, setTitleText] = useState(instant ? title : '');
+  const [showSubtitle, setShowSubtitle] = useState(instant);
+  const [showCategories, setShowCategories] = useState(instant);
+  const [showItems, setShowItems] = useState(instant);
   const [isVisible, setIsVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedCarousel, setSelectedCarousel] = useState(null);
@@ -24,6 +25,8 @@ const PortfolioSection = ({
 
   // Intersection Observer for scroll-triggered animation
   useEffect(() => {
+    if (instant) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -44,7 +47,7 @@ const PortfolioSection = ({
         observer.unobserve(sectionRef.current);
       }
     };
-  }, [isVisible]);
+  }, [isVisible, instant]);
 
   // Type the title when visible
   useEffect(() => {

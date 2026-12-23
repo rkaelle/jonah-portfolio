@@ -55,11 +55,11 @@ const TitlePage = ({ onComplete }) => {
       const cursorBlink1 = setTimeout(() => setShowCursor(false), 300);
       const cursorBlink2 = setTimeout(() => setShowCursor(true), 600);
 
-      // Start fade out and trigger completion sooner
+      // Keep the full one-second fade cancellable if the visitor skips.
       const fadeTimer = setTimeout(() => setFadeOut(true), 900);
       const completeTimer = setTimeout(() => {
         if (onComplete) onComplete();
-      }, 1400);
+      }, 1900);
 
       return () => {
         clearTimeout(cursorBlink1);

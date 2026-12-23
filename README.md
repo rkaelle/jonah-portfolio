@@ -130,5 +130,4 @@ Personal portfolio site. All rights reserved.
 ## Contact
 
 - Email: jonah.eisenman@gmail.com
-- Phone: 612-200-7624
 - LinkedIn: [linkedin.com/in/jonah-eisenman](https://www.linkedin.com/in/jonah-eisenman)

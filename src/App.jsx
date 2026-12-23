@@ -11,13 +11,16 @@ import './App.css';
 
 function App() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [introSkipped, setIntroSkipped] = useState(false);
+
+  const skipIntro = () => {
+    setIntroSkipped(true);
+    setCurrentStep(3);
+  };
 
   const handleTitleComplete = () => {
-    // Scroll to top smoothly after title page fades
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setCurrentStep(1);
-    }, 500);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setCurrentStep(1);
   };
 
   const handleSceneHeadingComplete = () => {
@@ -34,6 +37,12 @@ function App() {
 
   return (
     <div className="screenplay-page">
+      {currentStep < 3 && (
+        <button type="button" className="skip-intro" onClick={skipIntro}>
+          Skip intro
+        </button>
+      )}
+
       {/* Title Page */}
       {currentStep === 0 && (
         <TitlePage onComplete={handleTitleComplete} />
@@ -43,12 +52,13 @@ function App() {
       {currentStep >= 1 && (
         <>
           {/* Scene Heading */}
-          <SceneHeading onComplete={handleSceneHeadingComplete} />
+          <SceneHeading skipped={introSkipped} onComplete={handleSceneHeadingComplete} />
 
           {/* Character Introduction */}
           {currentStep >= 2 && (
             <CharacterIntro
-              onComplete={handleCharacterIntroComplete}
+              skipped={introSkipped}
+              onComplete={currentStep === 2 ? handleCharacterIntroComplete : undefined}
               startDelay={500}
             />
           )}
@@ -57,6 +67,7 @@ function App() {
           {currentStep >= 3 && (
             <>
               <PortfolioSection
+                instant={introSkipped}
                 title={portfolioData.writing.title}
                 subtitle={portfolioData.writing.subtitle}
                 items={portfolioData.writing.items}

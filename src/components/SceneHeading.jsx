@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import './SceneHeading.css';
 
-const SceneHeading = ({ onComplete }) => {
+const SceneHeading = ({ onComplete, skipped }) => {
   const [text, setText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
   const [isComplete, setIsComplete] = useState(false);
@@ -28,6 +28,8 @@ const SceneHeading = ({ onComplete }) => {
   }, []);
 
   useEffect(() => {
+    if (skipped) return;
+
     if (text.length < fullText.length) {
       const timer = setTimeout(() => {
         setText(fullText.slice(0, text.length + 1));
@@ -49,14 +51,14 @@ const SceneHeading = ({ onComplete }) => {
         clearTimeout(completeTimer);
       };
     }
-  }, [text, fullText, isComplete, onComplete]);
+  }, [text, fullText, isComplete, onComplete, skipped]);
 
   return (
     <div className="scene-heading">
       <div className="screenplay-content">
         <h2 className="scene-heading-text">
-          {text}
-          {!isComplete && showCursor && <span className="cursor"></span>}
+          {skipped ? fullText : text}
+          {!skipped && !isComplete && showCursor && <span className="cursor"></span>}
         </h2>
       </div>
     </div>
